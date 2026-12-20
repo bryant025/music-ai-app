@@ -440,7 +440,6 @@
         </div>
     </div>
 
-    <!-- 收藏夾區塊 -->
     <div class="saved-section" id="savedSection">
         <div class="section-header">
             <div class="section-title">❤️ 我的本地收藏歌單</div>
@@ -449,7 +448,6 @@
         <div id="savedList"></div>
     </div>
 
-    <!-- 5-D 矩陣 -->
     <div class="matrix-section" id="matrixSection">
         <div class="section-title" style="font-size: 16px; margin-bottom: 12px;">AI 5-D 音樂解析</div>
         <div class="matrix-grid">
@@ -461,7 +459,6 @@
         </div>
     </div>
 
-    <!-- 推薦結果 -->
     <div class="results-section" id="resultsSection">
         <div class="section-header">
             <div class="section-title">推薦音樂清單</div>
@@ -472,7 +469,6 @@
         <button class="extend-btn" id="extendBtn" onclick="analyzeAndRecommend(true)">✨ 延伸播放（Keep the Vibe — 再推薦 3 首不重複曲目）</button>
     </div>
 
-    <!-- 底部播放器 -->
     <div class="player-bar">
         <div class="player-left">
             <button class="icon-btn" id="masterStopBtn" onclick="stopAllAudio()" title="停止播放">⏹</button>
@@ -497,7 +493,7 @@
         let currentAudio = document.getElementById('audioPlayer');
         let isPlaying = false;
 
-        // 1. 背景預熱機制 (Pre-warming)：一打開網頁就悄悄喚醒 Render 免費主機
+        // 背景預熱 Render 免費主機
         fetch(`${API_BASE}/health`).catch(() => {});
         updateSavedUI();
 
@@ -506,7 +502,6 @@
             textarea.value += (textarea.value ? ' ' : '') + text;
         }
 
-        // 2. 圖片前端壓縮（限制長邊 800px，避免 Base64 過大）
         function handleImageUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -544,7 +539,6 @@
             document.getElementById('imagePreviewBar').style.display = 'none';
         }
 
-        // 3. 呼叫後端 API
         async function analyzeAndRecommend(isExtend = false) {
             const prompt = document.getElementById('promptInput').value.trim();
             const submitBtn = document.getElementById('submitBtn');
@@ -556,9 +550,7 @@
                 return;
             }
 
-            if (!isExtend) {
-                recommendedTitles = [];
-            }
+            if (!isExtend) recommendedTitles = [];
 
             submitBtn.disabled = true;
             extendBtn.disabled = true;
@@ -582,16 +574,18 @@
                     body: JSON.stringify(payload)
                 });
 
-                if (!response.ok) throw new Error('伺服器回應錯誤');
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errText}`);
+                }
+
                 const data = await response.json();
 
-                // 套用動態情緒配色
                 if (data.color_palette) {
                     document.documentElement.style.setProperty('--accent-blue', data.color_palette.primary || '#2997ff');
                     document.documentElement.style.setProperty('--accent-glow', data.color_palette.glow || 'rgba(41,151,255,0.35)');
                 }
 
-                // 更新 5-D 矩陣
                 if (!isExtend) {
                     document.getElementById('resArtist').innerText = data.artist_reference || '-';
                     document.getElementById('resMood').innerText = data.mood_vibe || '-';
@@ -620,7 +614,7 @@
                 }
             } catch (error) {
                 console.error(error);
-                alert('連線失敗，若為首次喚醒 Render 主機，請稍候約 40 秒再試一次。');
+                alert(`連線或解析失敗：\n${error.message}\n\n（若剛推上 GitHub，請稍候 Render 重新部署完成再試）`);
                 playerStatus.innerText = "解析失敗";
             } finally {
                 submitBtn.disabled = false;
@@ -628,7 +622,6 @@
             }
         }
 
-        // 4. 串接 iTunes Search API 抓取真實封面與 30 秒試聽音檔
         async function fetchITunesPreview(query) {
             try {
                 const res = await fetch(`[https://itunes.apple.com/search?term=$](https://itunes.apple.com/search?term=$){encodeURIComponent(query)}&entity=song&limit=1`);
@@ -680,7 +673,6 @@
             return card;
         }
 
-        // 5. 播放真實試聽（找不到則降級為 Web Audio API 和弦合成）
         function playTrack(track) {
             stopAllAudio();
             document.getElementById('nowPlayingTitle').innerText = track.title;
@@ -712,7 +704,6 @@
             document.getElementById('playerStatus').innerText = "已停止";
         }
 
-        // Web Audio API：雨聲白噪音混音器 & 備用和弦
         let audioCtx = null;
         let rainNode = null;
         let rainActive = false;
@@ -777,7 +768,6 @@
             setTimeout(() => { isPlaying = false; }, 3000);
         }
 
-        // 6. 本地收藏夾 (localStorage)
         function toggleSaveTrack(btn, track) {
             const idx = savedTracks.findIndex(t => t.title === track.title);
             if (idx >= 0) {
@@ -807,7 +797,6 @@
             if (isHidden) savedSec.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Canvas 動態音波
         const canvas = document.getElementById('waveformCanvas');
         const ctx = canvas.getContext('2d');
         function resizeCanvas() {
