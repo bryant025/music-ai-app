@@ -486,7 +486,7 @@
     <audio id="audioPlayer" crossorigin="anonymous"></audio>
 
     <script>
-        const API_BASE = '[https://music-ai-app-gibe.onrender.com](https://music-ai-app-gibe.onrender.com)';
+        const API_BASE = 'https://music-ai-app-gibe.onrender.com';
         let currentImageBase64 = null;
         let recommendedTitles = [];
         let savedTracks = JSON.parse(localStorage.getItem('omnisound_saved') || '[]');
@@ -624,7 +624,7 @@
 
         async function fetchITunesPreview(query) {
             try {
-                const res = await fetch(`[https://itunes.apple.com/search?term=$](https://itunes.apple.com/search?term=$){encodeURIComponent(query)}&entity=song&limit=1`);
+                const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`);
                 const json = await res.json();
                 if (json.results && json.results.length > 0) {
                     const item = json.results[0];
@@ -643,7 +643,7 @@
             card.className = 'track-card';
             const tagsText = Array.isArray(track.tags) ? track.tags.join(' · ') : '';
             const isLiked = savedTracks.some(t => t.title === track.title);
-            const ytSearchUrl = `[https://www.youtube.com/results?search_query=$](https://www.youtube.com/results?search_query=$){encodeURIComponent((track.search_query || track.title))}`;
+            const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent((track.search_query || track.title))}`;
 
             const artHTML = track.artwork
                 ? `<img class="album-art" src="${track.artwork}" alt="cover">`
