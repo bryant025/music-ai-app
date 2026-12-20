@@ -33,6 +33,10 @@ class PromptRequest(BaseModel):
     sliders: Optional[Sliders] = None
     exclude_songs: Optional[List[str]] = []
 
+@app.get("/")
+async def root():
+    return {"status": "ok", "service": "OmniSound AI 2.0 API"}
+
 @app.get("/health")
 async def health_check():
     """供前端預熱 (Pre-warming) 與外部保活服務呼叫"""
@@ -76,11 +80,9 @@ async def recommend_music(req: PromptRequest):
         4. 請確保回傳內容為嚴格合法的 JSON 格式，切勿包含任何 markdown 標記（如 ```json）。
         """
 
-        # 組合傳給 Gemini 的多模態內容
         contents = []
-        
+
         if req.image_base64:
-            # 去除 data:image/jpeg;base64, 前綴
             header_removed = req.image_base64.split(",")[-1]
             img_bytes = base64.b64decode(header_removed)
             contents.append(
@@ -103,7 +105,7 @@ async def recommend_music(req: PromptRequest):
             contents.append("\n".join(text_parts))
 
         response = client.models.generate_content(
-            model='gemini-3.8-flash',
+            model='gemini-2.5-flash',
             contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,
