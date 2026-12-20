@@ -105,7 +105,7 @@ async def recommend_music(req: PromptRequest):
             contents.append("\n".join(text_parts))
 
         response = client.models.generate_content(
-            model='gemini-2.5-flash',
+            model='gemini-3.5-flash-lite',
             contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=system_instruction,
@@ -114,13 +114,15 @@ async def recommend_music(req: PromptRequest):
             ),
         )
 
-        raw_text = response.text.strip()
+        raw_text = (response.text or "").strip()
         if raw_text.startswith("```json"):
-            raw_text = raw_text[7:-3].strip()
+            raw_text = raw_text[7:]
         elif raw_text.startswith("```"):
-            raw_text = raw_text[3:-3].strip()
+            raw_text = raw_text[3:]
+        if raw_text.endswith("```"):
+            raw_text = raw_text[:-3]
 
-        result_data = json.loads(raw_text)
+        result_data = json.loads(raw_text.strip())
         return result_data
 
     except Exception as e:
