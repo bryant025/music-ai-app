@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OmniSound AI — 智慧音樂探索家</title>
+    <title>OmniSound AI 2.0 — 智慧音樂探索與互動電台</title>
     <style>
         :root {
-            --bg-color: #000000;
-            --surface-color: rgba(255, 255, 255, 0.03);
-            --surface-hover: rgba(255, 255, 255, 0.06);
-            --border-color: rgba(255, 255, 255, 0.1);
+            --bg-color: #050507;
+            --surface-color: rgba(255, 255, 255, 0.04);
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --border-color: rgba(255, 255, 255, 0.12);
             --text-primary: #f5f5f7;
             --text-secondary: #86868b;
-            --accent-glow: rgba(0, 113, 227, 0.4);
+            --accent-glow: rgba(41, 151, 255, 0.35);
             --accent-blue: #2997ff;
         }
 
@@ -26,13 +26,16 @@
 
         body {
             background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, var(--accent-glow) 0%, transparent 55%);
+            background-attachment: fixed;
             color: var(--text-primary);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             overflow-x: hidden;
-            padding-bottom: 120px;
+            padding-bottom: 130px;
+            transition: background-image 0.8s ease;
         }
 
         header {
@@ -41,9 +44,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 24px 32px;
+            padding: 20px 28px;
             border-bottom: 1px solid var(--border-color);
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(5, 5, 7, 0.75);
             backdrop-filter: blur(20px);
             position: sticky;
             top: 0;
@@ -60,56 +63,70 @@
             gap: 8px;
         }
 
-        .logo span {
-            color: var(--accent-blue);
+        .logo span { color: var(--accent-blue); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .nav-links {
-            font-size: 13px;
-            color: var(--text-secondary);
+        .pill-btn {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 14px;
+            border-radius: 980px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill-btn:hover, .pill-btn.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #fff;
         }
 
         .hero {
             text-align: center;
             max-width: 800px;
-            margin: 60px 20px 40px;
+            margin: 48px 20px 32px;
         }
 
         .hero h1 {
-            font-size: 48px;
+            font-size: clamp(32px, 5vw, 48px);
             font-weight: 700;
             letter-spacing: -0.003em;
-            line-height: 1.1;
-            margin-bottom: 16px;
+            line-height: 1.15;
+            margin-bottom: 14px;
             background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 21px;
+            font-size: 18px;
             color: var(--text-secondary);
-            font-weight: 400;
-            letter-spacing: 0.011em;
-            line-height: 1.38;
+            line-height: 1.4;
         }
 
         .search-container {
-            width: 100%;
-            max-width: 720px;
-            margin: 0 20px 30px;
+            width: calc(100% - 32px);
+            max-width: 760px;
+            margin-bottom: 28px;
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 20px;
             backdrop-filter: blur(30px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
 
         .search-container:focus-within {
             border-color: var(--accent-blue);
-            box-shadow: 0 0 30px var(--accent-glow);
+            box-shadow: 0 0 32px var(--accent-glow);
         }
 
         textarea {
@@ -117,33 +134,67 @@
             background: transparent;
             border: none;
             color: var(--text-primary);
-            font-size: 17px;
+            font-size: 16px;
             resize: none;
             outline: none;
-            height: 90px;
+            height: 76px;
             line-height: 1.5;
         }
 
-        textarea::placeholder {
+        textarea::placeholder { color: var(--text-secondary); }
+
+        .image-preview-bar {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+            padding: 8px 12px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+        }
+
+        .image-preview-bar img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 14px 0;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .slider-item label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
             color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .slider-item input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
         }
 
         .controls-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 15px;
+            margin-top: 14px;
             border-top: 1px solid var(--border-color);
-            padding-top: 15px;
+            padding-top: 14px;
             flex-wrap: wrap;
             gap: 12px;
         }
 
-        .tag-suggestions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .tag-suggestions { display: flex; gap: 8px; flex-wrap: wrap; }
 
         .tag-btn {
             background: rgba(255, 255, 255, 0.05);
@@ -157,9 +208,20 @@
         }
 
         .tag-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             color: var(--text-primary);
-            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .action-btns { display: flex; gap: 10px; align-items: center; }
+
+        .upload-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 9px 16px;
+            border-radius: 980px;
+            font-size: 13px;
+            cursor: pointer;
         }
 
         .submit-btn {
@@ -171,30 +233,31 @@
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s, transform 0.1s;
         }
 
-        .submit-btn:hover {
-            opacity: 0.9;
+        .submit-btn:hover { opacity: 0.9; }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .matrix-section, .results-section, .saved-section {
+            width: calc(100% - 32px);
+            max-width: 760px;
+            margin-bottom: 32px;
         }
 
-        .matrix-section {
-            width: 100%;
-            max-width: 720px;
-            margin: 0 20px 40px;
-            display: none;
-        }
+        .matrix-section { display: none; }
+        .saved-section { display: none; }
 
         .matrix-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
             gap: 12px;
         }
 
         .matrix-card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 14px;
             backdrop-filter: blur(10px);
         }
@@ -213,345 +276,566 @@
             color: var(--accent-blue);
         }
 
-        .results-section {
-            width: 100%;
-            max-width: 720px;
-            margin: 0 20px;
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
         }
 
-        .section-title {
-            font-size: 21px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            letter-spacing: -0.01em;
-        }
+        .section-title { font-size: 20px; font-weight: 600; }
 
         .track-card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 16px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
             backdrop-filter: blur(20px);
             transition: transform 0.2s, border-color 0.2s;
         }
 
         .track-card:hover {
-            border-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.25);
             transform: translateY(-2px);
         }
 
-        .track-info h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
+        .track-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
 
-        .track-meta {
-            font-size: 13px;
-            color: var(--text-secondary);
+        .album-art {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: rgba(255,255,255,0.08);
+            flex-shrink: 0;
             display: flex;
-            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
         }
 
-        .play-action-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+        .track-info { min-width: 0; }
+        .track-info h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .track-meta { font-size: 12px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+        .dj-note { font-size: 12px; color: #d2d2d7; opacity: 0.9; }
+
+        .track-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text-primary);
-            width: 44px;
-            height: 44px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
             transition: all 0.2s;
         }
 
-        .play-action-btn:hover {
-            background: var(--accent-blue);
-            border-color: var(--accent-blue);
+        .icon-btn:hover { background: var(--accent-blue); border-color: var(--accent-blue); }
+        .icon-btn.liked { color: #ff3b30; border-color: rgba(255,59,48,0.5); }
+
+        .extend-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px dashed var(--border-color);
+            color: var(--text-primary);
+            font-size: 14px;
+            cursor: pointer;
+            display: none;
+            transition: background 0.2s;
         }
+
+        .extend-btn:hover { background: rgba(255,255,255,0.1); }
 
         .player-bar {
             position: fixed;
             bottom: 0;
             left: 0;
             width: 100%;
-            background: rgba(10, 10, 12, 0.85);
+            background: rgba(10, 10, 14, 0.88);
             backdrop-filter: blur(30px);
             border-top: 1px solid var(--border-color);
-            padding: 16px 32px;
+            padding: 14px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            z-index: 1000;
-            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
-        }
-
-        .player-left {
-            display: flex;
-            align-items: center;
             gap: 16px;
+            z-index: 1000;
         }
 
-        .player-title-box h4 {
-            font-size: 14px;
-            font-weight: 600;
-        }
+        .player-left { display: flex; align-items: center; gap: 12px; min-width: 180px; max-width: 260px; }
+        .player-title-box h4 { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .player-title-box p { font-size: 11px; color: var(--text-secondary); }
 
-        .player-title-box p {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
+        .player-center { flex: 1; max-width: 400px; }
+        canvas { width: 100%; height: 32px; display: block; }
 
-        .player-center {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            flex: 1;
-            max-width: 400px;
-            margin: 0 20px;
-        }
-
-        canvas {
-            width: 100%;
-            height: 35px;
-        }
-
-        .player-right {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
+        .player-right { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-secondary); }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">Mood Base Sound <span>Music</span></div>
-        <div class="nav-links"> Beta version</div>
+        <div class="logo">OmniSound <span>AI 2.0</span></div>
+        <div class="header-actions">
+            <button class="pill-btn" id="rainToggleBtn" onclick="toggleRainNoise()">🌧️ 雨聲混音: 關</button>
+            <button class="pill-btn" id="savedToggleBtn" onclick="toggleSavedView()">❤️ 收藏 (<span id="savedCount">0</span>)</button>
+        </div>
     </header>
 
     <div class="hero">
-        <h1>用文字，雕塑你的專屬音樂。</h1>
-        <p>結合情緒、旋律、樂器與藝人風格的多方面搜尋推薦引擎。</p>
+        <h1>用文字與畫面，雕塑你的專屬電台。</h1>
+        <p>結合 Gemini 多模態解析、真實 30 秒試聽與環境白噪音混音的智慧音樂探索家。</p>
     </div>
 
     <div class="search-container">
-        <textarea id="promptInput" placeholder="例如：類似 Hans Zimmer 的史詩感配樂，帶有沉穩的大提琴與鋼琴旋律，速度約 75 BPM..."></textarea>
+        <textarea id="promptInput" placeholder="例如：雨夜的台北咖啡廳，帶有慵懶爵士鋼琴與輕微黑膠底噪..."></textarea>
+        
+        <div class="image-preview-bar" id="imagePreviewBar">
+            <img id="imagePreview" src="" alt="預覽圖">
+            <span style="font-size: 13px; color: var(--text-secondary); flex: 1;">已載入情境圖片（將交由 Gemini Vision 分析）</span>
+            <button class="pill-btn" onclick="clearImage()">移除</button>
+        </div>
+
+        <div class="sliders-grid">
+            <div class="slider-item">
+                <label><span>平靜</span><span>能量感</span><span>亢奮</span></label>
+                <input type="range" id="energySlider" min="0" max="100" value="50">
+            </div>
+            <div class="slider-item">
+                <label><span>憂鬱</span><span>情緒色調</span><span>明亮</span></label>
+                <input type="range" id="moodSlider" min="0" max="100" value="50">
+            </div>
+            <div class="slider-item">
+                <label><span>復古</span><span>年代感</span><span>現代</span></label>
+                <input type="range" id="eraSlider" min="0" max="100" value="50">
+            </div>
+        </div>
+
         <div class="controls-row">
             <div class="tag-suggestions">
-                <button class="tag-btn" onclick="addTag('Hans Zimmer 風格')">+ Hans Zimmer</button>
-                <button class="tag-btn" onclick="addTag('75 BPM 緩拍')">+ 75 BPM</button>
-                <button class="tag-btn" onclick="addTag('大提琴與鋼琴')">+ 樂器:大提琴/鋼琴</button>
-                <button class="tag-btn" onclick="addTag('深夜孤獨感')">+ 孤獨感</button>
+                <button class="tag-btn" onclick="addTag('Hans Zimmer 史詩感')">+ Hans Zimmer</button>
+                <button class="tag-btn" onclick="addTag('深夜 Lo-Fi 讀書')">+ 深夜 Lo-Fi</button>
+                <button class="tag-btn" onclick="addTag('大提琴與鋼琴')">+ 大提琴/鋼琴</button>
             </div>
-            <button class="submit-btn" onclick="analyzeAndRecommend()">生成推薦</button>
+            <div class="action-btns">
+                <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                <button class="upload-btn" onclick="document.getElementById('imageUpload').click()">📷 以圖搜歌</button>
+                <button class="submit-btn" id="submitBtn" onclick="analyzeAndRecommend(false)">生成推薦</button>
+            </div>
         </div>
     </div>
 
+    <!-- 收藏夾區塊 -->
+    <div class="saved-section" id="savedSection">
+        <div class="section-header">
+            <div class="section-title">❤️ 我的本地收藏歌單</div>
+            <button class="pill-btn" onclick="toggleSavedView()">返回推薦</button>
+        </div>
+        <div id="savedList"></div>
+    </div>
+
+    <!-- 5-D 矩陣 -->
     <div class="matrix-section" id="matrixSection">
-        <div class="section-title" style="font-size: 17px; margin-bottom: 12px;">你可能想知道...</div>
+        <div class="section-title" style="font-size: 16px; margin-bottom: 12px;">AI 5-D 音樂解析</div>
         <div class="matrix-grid">
-            <div class="matrix-card">
-                <div class="matrix-title">對標藝人</div>
-                <div class="matrix-value" id="resArtist">-</div>
-            </div>
-            <div class="matrix-card">
-                <div class="matrix-title">情緒情境</div>
-                <div class="matrix-value" id="resMood">-</div>
-            </div>
-            <div class="matrix-card">
-                <div class="matrix-title">旋律結構</div>
-                <div class="matrix-value" id="resMelody">-</div>
-            </div>
-            <div class="matrix-card">
-                <div class="matrix-title">節拍速度</div>
-                <div class="matrix-value" id="resTempo">-</div>
-            </div>
-            <div class="matrix-card">
-                <div class="matrix-title">演出樂器</div>
-                <div class="matrix-value" id="resInst">-</div>
-            </div>
+            <div class="matrix-card"><div class="matrix-title">對標藝人</div><div class="matrix-value" id="resArtist">-</div></div>
+            <div class="matrix-card"><div class="matrix-title">情緒情境</div><div class="matrix-value" id="resMood">-</div></div>
+            <div class="matrix-card"><div class="matrix-title">旋律結構</div><div class="matrix-value" id="resMelody">-</div></div>
+            <div class="matrix-card"><div class="matrix-title">節拍速度</div><div class="matrix-value" id="resTempo">-</div></div>
+            <div class="matrix-card"><div class="matrix-title">演出樂器</div><div class="matrix-value" id="resInst">-</div></div>
         </div>
     </div>
 
-    <div class="results-section">
-        <div class="section-title">推薦音樂清單</div>
+    <!-- 推薦結果 -->
+    <div class="results-section" id="resultsSection">
+        <div class="section-header">
+            <div class="section-title">推薦音樂清單</div>
+        </div>
         <div id="trackList">
-            <p style="color: var(--text-secondary); font-size: 14px;">請在上方輸入提示詞，讓 Gemini 爲你進行 5-D 音樂深度解析...</p>
+            <p style="color: var(--text-secondary); font-size: 14px;">輸入提示詞或上傳一張照片，讓 Gemini 為你打造專屬歌單...</p>
         </div>
+        <button class="extend-btn" id="extendBtn" onclick="analyzeAndRecommend(true)">✨ 延伸播放（Keep the Vibe — 再推薦 3 首不重複曲目）</button>
     </div>
 
+    <!-- 底部播放器 -->
     <div class="player-bar">
         <div class="player-left">
+            <button class="icon-btn" id="masterStopBtn" onclick="stopAllAudio()" title="停止播放">⏹</button>
             <div class="player-title-box">
                 <h4 id="nowPlayingTitle">未播放音樂</h4>
-                <p id="nowPlayingArtist">點擊上方清單試聽 AI 合成音效</p>
+                <p id="nowPlayingArtist">點擊上方清單試聽</p>
             </div>
         </div>
         <div class="player-center">
             <canvas id="waveformCanvas"></canvas>
         </div>
-        <div class="player-right" id="playerStatus">
-            準備就緒
-        </div>
+        <div class="player-right" id="playerStatus">準備就緒</div>
     </div>
 
+    <audio id="audioPlayer" crossorigin="anonymous"></audio>
+
     <script>
+        const API_BASE = '[https://music-ai-app-gibe.onrender.com](https://music-ai-app-gibe.onrender.com)';
+        let currentImageBase64 = null;
+        let recommendedTitles = [];
+        let savedTracks = JSON.parse(localStorage.getItem('omnisound_saved') || '[]');
+        let currentAudio = document.getElementById('audioPlayer');
+        let isPlaying = false;
+
+        // 1. 背景預熱機制 (Pre-warming)：一打開網頁就悄悄喚醒 Render 免費主機
+        fetch(`${API_BASE}/health`).catch(() => {});
+        updateSavedUI();
+
         function addTag(text) {
             const textarea = document.getElementById('promptInput');
             textarea.value += (textarea.value ? ' ' : '') + text;
         }
 
-        async function analyzeAndRecommend() {
+        // 2. 圖片前端壓縮（限制長邊 800px，避免 Base64 過大）
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 800;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > MAX_SIZE) {
+                        height *= MAX_SIZE / width;
+                        width = MAX_SIZE;
+                    } else if (height > MAX_SIZE) {
+                        width *= MAX_SIZE / height;
+                        height = MAX_SIZE;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                    currentImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                    document.getElementById('imagePreview').src = currentImageBase64;
+                    document.getElementById('imagePreviewBar').style.display = 'flex';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage() {
+            currentImageBase64 = null;
+            document.getElementById('imageUpload').value = '';
+            document.getElementById('imagePreviewBar').style.display = 'none';
+        }
+
+        // 3. 呼叫後端 API
+        async function analyzeAndRecommend(isExtend = false) {
             const prompt = document.getElementById('promptInput').value.trim();
-            const matrixSec = document.getElementById('matrixSection');
+            const submitBtn = document.getElementById('submitBtn');
+            const extendBtn = document.getElementById('extendBtn');
             const playerStatus = document.getElementById('playerStatus');
-            
-            if(!prompt) {
-                alert('請先輸入您的音樂提示詞！');
+
+            if (!prompt && !currentImageBase64) {
+                alert('請先輸入文字提示詞，或上傳一張圖片！');
                 return;
             }
 
-            playerStatus.innerText = "Gemini 深度解析中...";
+            if (!isExtend) {
+                recommendedTitles = [];
+            }
+
+            submitBtn.disabled = true;
+            extendBtn.disabled = true;
+            playerStatus.innerText = isExtend ? "AI 電台延伸推薦中..." : "Gemini 深度解析中...";
 
             try {
-                // 發送請求給 Render 雲端上的 FastAPI 後端
-                const response = await fetch('https://music-ai-app-gibe.onrender.com/api/recommend', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
+                const payload = {
+                    prompt: prompt,
+                    image_base64: currentImageBase64,
+                    sliders: {
+                        energy: parseInt(document.getElementById('energySlider').value),
+                        mood: parseInt(document.getElementById('moodSlider').value),
+                        era: parseInt(document.getElementById('eraSlider').value)
                     },
-                    body: JSON.stringify({ prompt: prompt })
+                    exclude_songs: recommendedTitles
+                };
+
+                const response = await fetch(`${API_BASE}/api/recommend`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
                 });
 
                 if (!response.ok) throw new Error('伺服器回應錯誤');
-
                 const data = await response.json();
 
-                // 更新 5-D 矩陣
-                document.getElementById('resArtist').innerText = data.artist_reference || '無對標';
-                document.getElementById('resMood').innerText = data.mood_vibe || '通用';
-                document.getElementById('resMelody').innerText = data.melody_structure || '自由旋律';
-                document.getElementById('resTempo').innerText = data.tempo_bpm || '標準速度';
-                document.getElementById('resInst').innerText = data.instrumentation || '綜合樂器';
-
-                // 動態渲染推薦清單
-                const trackListContainer = document.getElementById('trackList');
-                trackListContainer.innerHTML = '';
-
-                if(data.tracks && data.tracks.length > 0) {
-                    data.tracks.forEach((track, index) => {
-                        const tagsText = Array.isArray(track.tags) ? track.tags.join(', ') : track.tags;
-                        const trackHTML = `
-                            <div class="track-card">
-                                <div class="track-info">
-                                    <h3>${track.title}</h3>
-                                    <div class="track-meta">
-                                        <span>匹配度 ${track.match_score}</span>
-                                        <span>•</span>
-                                        <span>${track.artist_style}</span>
-                                        <span>•</span>
-                                        <span>${tagsText}</span>
-                                    </div>
-                                </div>
-                                <button class="play-action-btn" onclick="playAudioNote(${220 + index * 55}, '${track.title.replace(/'/g, "\\'")}')">▶</button>
-                            </div>
-                        `;
-                        trackListContainer.innerHTML += trackHTML;
-                    });
+                // 套用動態情緒配色
+                if (data.color_palette) {
+                    document.documentElement.style.setProperty('--accent-blue', data.color_palette.primary || '#2997ff');
+                    document.documentElement.style.setProperty('--accent-glow', data.color_palette.glow || 'rgba(41,151,255,0.35)');
                 }
 
-                matrixSec.style.display = 'block';
-                matrixSec.scrollIntoView({ behavior: 'smooth' });
-                playerStatus.innerText = "解析完成，準備就緒";
+                // 更新 5-D 矩陣
+                if (!isExtend) {
+                    document.getElementById('resArtist').innerText = data.artist_reference || '-';
+                    document.getElementById('resMood').innerText = data.mood_vibe || '-';
+                    document.getElementById('resMelody').innerText = data.melody_structure || '-';
+                    document.getElementById('resTempo').innerText = data.tempo_bpm || '-';
+                    document.getElementById('resInst').innerText = data.instrumentation || '-';
+                    document.getElementById('matrixSection').style.display = 'block';
+                }
 
+                const trackListContainer = document.getElementById('trackList');
+                if (!isExtend) trackListContainer.innerHTML = '';
+
+                if (data.tracks && data.tracks.length > 0) {
+                    for (const track of data.tracks) {
+                        recommendedTitles.push(`${track.title} ${track.artist || ''}`);
+                        const itunesInfo = await fetchITunesPreview(track.search_query || `${track.title} ${track.artist || ''}`);
+                        const fullTrack = { ...track, ...itunesInfo };
+                        trackListContainer.appendChild(createTrackCard(fullTrack));
+                    }
+                    extendBtn.style.display = 'block';
+                }
+
+                playerStatus.innerText = "解析完成，點擊 ▶ 試聽";
+                if (!isExtend) {
+                    document.getElementById('matrixSection').scrollIntoView({ behavior: 'smooth' });
+                }
             } catch (error) {
                 console.error(error);
-                alert('無法連線至後端或 AI 解析失敗，請確認 Render 雲端服務是否在正常運行中。');
+                alert('連線失敗，若為首次喚醒 Render 主機，請稍候約 40 秒再試一次。');
                 playerStatus.innerText = "解析失敗";
+            } finally {
+                submitBtn.disabled = false;
+                extendBtn.disabled = false;
             }
         }
 
-        // Web Audio API 音效與 Canvas 動態音波
+        // 4. 串接 iTunes Search API 抓取真實封面與 30 秒試聽音檔
+        async function fetchITunesPreview(query) {
+            try {
+                const res = await fetch(`[https://itunes.apple.com/search?term=$](https://itunes.apple.com/search?term=$){encodeURIComponent(query)}&entity=song&limit=1`);
+                const json = await res.json();
+                if (json.results && json.results.length > 0) {
+                    const item = json.results[0];
+                    return {
+                        previewUrl: item.previewUrl || null,
+                        artwork: item.artworkUrl100 ? item.artworkUrl100.replace('100x100', '200x200') : null,
+                        artist: item.artistName || query
+                    };
+                }
+            } catch (e) { console.warn('iTunes API 查詢失敗', e); }
+            return { previewUrl: null, artwork: null };
+        }
+
+        function createTrackCard(track) {
+            const card = document.createElement('div');
+            card.className = 'track-card';
+            const tagsText = Array.isArray(track.tags) ? track.tags.join(' · ') : '';
+            const isLiked = savedTracks.some(t => t.title === track.title);
+            const ytSearchUrl = `[https://www.youtube.com/results?search_query=$](https://www.youtube.com/results?search_query=$){encodeURIComponent((track.search_query || track.title))}`;
+
+            const artHTML = track.artwork
+                ? `<img class="album-art" src="${track.artwork}" alt="cover">`
+                : `<div class="album-art">🎵</div>`;
+
+            card.innerHTML = `
+                <div class="track-left">
+                    ${artHTML}
+                    <div class="track-info">
+                        <h3>${track.title}</h3>
+                        <div class="track-meta">
+                            <span>${track.artist || track.artist_style || ''}</span>
+                            <span>•</span>
+                            <span>匹配度 ${track.match_score || '95%'}</span>
+                            <span>•</span>
+                            <span>${tagsText}</span>
+                        </div>
+                        <div class="dj-note">💬 ${track.dj_note || '契合你的當下氛圍'}</div>
+                    </div>
+                </div>
+                <div class="track-actions">
+                    <button class="icon-btn ${isLiked ? 'liked' : ''}" title="收藏" onclick='toggleSaveTrack(this, ${JSON.stringify(track).replace(/'/g, "&#39;")})'>${isLiked ? '❤️' : '🤍'}</button>
+                    <a class="icon-btn" href="${ytSearchUrl}" target="_blank" title="在 YouTube 搜尋">↗</a>
+                    <button class="icon-btn" title="${track.previewUrl ? '試聽 30 秒' : '合成氛圍音效'}" onclick='playTrack(${JSON.stringify(track).replace(/'/g, "&#39;")})'>▶</button>
+                </div>
+            `;
+            return card;
+        }
+
+        // 5. 播放真實試聽（找不到則降級為 Web Audio API 和弦合成）
+        function playTrack(track) {
+            stopAllAudio();
+            document.getElementById('nowPlayingTitle').innerText = track.title;
+
+            if (track.previewUrl) {
+                currentAudio.src = track.previewUrl;
+                currentAudio.volume = 0.85;
+                currentAudio.play();
+                document.getElementById('nowPlayingArtist').innerText = `${track.artist || ''} · 30秒真實試聽`;
+                document.getElementById('playerStatus').innerText = "播放中 ♫";
+                isPlaying = true;
+            } else {
+                playSynthFallback(track.title);
+                document.getElementById('nowPlayingArtist').innerText = "無試聽檔 · AI 氛圍和弦保底";
+                document.getElementById('playerStatus').innerText = "合成播放中 ♫";
+                isPlaying = true;
+            }
+        }
+
+        currentAudio.onended = () => {
+            isPlaying = false;
+            document.getElementById('playerStatus').innerText = "試聽完畢";
+        };
+
+        function stopAllAudio() {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            isPlaying = false;
+            document.getElementById('playerStatus').innerText = "已停止";
+        }
+
+        // Web Audio API：雨聲白噪音混音器 & 備用和弦
         let audioCtx = null;
+        let rainNode = null;
+        let rainActive = false;
+
+        function ensureAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function toggleRainNoise() {
+            ensureAudioCtx();
+            const btn = document.getElementById('rainToggleBtn');
+            if (!rainActive) {
+                const bufferSize = 2 * audioCtx.sampleRate;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 600;
+
+                const gain = audioCtx.createGain();
+                gain.gain.value = 0.08;
+
+                whiteNoise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                whiteNoise.start(0);
+
+                rainNode = whiteNoise;
+                rainActive = true;
+                btn.classList.add('active');
+                btn.innerText = '🌧️ 雨聲混音: 開';
+            } else {
+                if (rainNode) rainNode.stop();
+                rainActive = false;
+                btn.classList.remove('active');
+                btn.innerText = '🌧️ 雨聲混音: 關';
+            }
+        }
+
+        function playSynthFallback() {
+            ensureAudioCtx();
+            const freqs = [220, 261.63, 329.63];
+            freqs.forEach(f => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 3);
+            });
+            setTimeout(() => { isPlaying = false; }, 3000);
+        }
+
+        // 6. 本地收藏夾 (localStorage)
+        function toggleSaveTrack(btn, track) {
+            const idx = savedTracks.findIndex(t => t.title === track.title);
+            if (idx >= 0) {
+                savedTracks.splice(idx, 1);
+                btn.innerText = '🤍';
+                btn.classList.remove('liked');
+            } else {
+                savedTracks.unshift(track);
+                btn.innerText = '❤️';
+                btn.classList.add('liked');
+            }
+            localStorage.setItem('omnisound_saved', JSON.stringify(savedTracks));
+            updateSavedUI();
+        }
+
+        function updateSavedUI() {
+            document.getElementById('savedCount').innerText = savedTracks.length;
+            const list = document.getElementById('savedList');
+            list.innerHTML = savedTracks.length ? '' : '<p style="color: var(--text-secondary); font-size: 14px;">目前尚未收藏任何歌曲。</p>';
+            savedTracks.forEach(t => list.appendChild(createTrackCard(t)));
+        }
+
+        function toggleSavedView() {
+            const savedSec = document.getElementById('savedSection');
+            const isHidden = savedSec.style.display === 'none' || !savedSec.style.display;
+            savedSec.style.display = isHidden ? 'block' : 'none';
+            if (isHidden) savedSec.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Canvas 動態音波
         const canvas = document.getElementById('waveformCanvas');
         const ctx = canvas.getContext('2d');
-        let animationId = null;
-
         function resizeCanvas() {
             canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = 35;
+            canvas.height = 32;
         }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
 
-        function drawWaveform(active = false) {
+        function drawWaveform() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.lineWidth = 2;
-            ctx.strokeStyle = active ? '#2997ff' : '#424245';
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-blue').trim();
+            ctx.strokeStyle = (isPlaying || rainActive) ? accent : '#424245';
             ctx.beginPath();
-
             const sliceWidth = canvas.width / 50;
             let x = 0;
-
             for (let i = 0; i < 50; i++) {
-                const v = active ? Math.random() * 20 + 5 : 2;
+                const v = isPlaying ? Math.random() * 18 + 4 : (rainActive ? Math.random() * 6 + 2 : 2);
                 const y = (canvas.height / 2) + (Math.sin(i + Date.now() * 0.01) * v * 0.5);
-
-                if (i === 0) {
-                    ctx.moveTo(x, y);
-                } else {
-                    ctx.lineTo(x, y);
-                }
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
                 x += sliceWidth;
             }
             ctx.stroke();
-            animationId = requestAnimationFrame(() => drawWaveform(active));
+            requestAnimationFrame(drawWaveform);
         }
-        drawWaveform(false);
-
-        function playAudioNote(freq, title) {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 2.5);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start();
-            osc.stop(audioCtx.currentTime + 2.5);
-
-            document.getElementById('nowPlayingTitle').innerText = title || "AI 合成音效";
-            document.getElementById('nowPlayingArtist').innerText = "AI 即時生成中 (Web Audio API)";
-            document.getElementById('playerStatus').innerText = "播放中 ♫";
-
-            if (animationId) cancelAnimationFrame(animationId);
-            drawWaveform(true);
-
-            setTimeout(() => {
-                document.getElementById('playerStatus').innerText = "播放完畢";
-                cancelAnimationFrame(animationId);
-                drawWaveform(false);
-            }, 2500);
-        }
+        drawWaveform();
     </script>
 </body>
 </html>
